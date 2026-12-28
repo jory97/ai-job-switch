@@ -16,7 +16,7 @@ def eq(n,g,x):
 with sync_playwright() as p:
     b=p.chromium.launch(channel=os.environ.get("BROWSER_CHANNEL","msedge")); errs=[]
     c=b.new_context(viewport={"width":w,"height":h},locale="zh-TW",timezone_id="Asia/Taipei",accept_downloads=True).new_page(); c.set_default_timeout(4000)
-    c.clock.set_fixed_time(D.datetime(2026,12,28,10,tzinfo=D.timezone(D.timedelta(hours=8)))); c.on("pageerror",lambda e:errs.append(str(e))); c.goto(U); c.wait_for_timeout(500)
+    c.clock.set_fixed_time(D.datetime(2026,12,28,10,tzinfo=D.timezone(D.timedelta(hours=8)))); c.on("console",lambda m:"Content Security Policy" in m.text and errs.append(m.text[:200])); c.on("pageerror",lambda e:errs.append(str(e))); c.goto(U); c.wait_for_timeout(500)
     def snap(n): c.wait_for_timeout(120); eq("overflow "+n,c.evaluate("document.documentElement.scrollWidth-innerWidth"),0); c.screenshot(path=f"{S}/v_{n}{w}.png")
     def fits():
         eq("fields apart",c.evaluate("[...document.querySelectorAll('.sub')].filter(r=>r.offsetParent).every(r=>{const a=r.querySelector('[data-key=price]').getBoundingClientRect(),b=r.querySelector('[data-key=next]').getBoundingClientRect();return a.right<b.left||a.bottom<b.top})"),True)
@@ -71,10 +71,12 @@ with sync_playwright() as p:
             with c.expect_download() as dl: act("ics")
             c.locator("#calendar-dialog [data-act=close]").click(); eq("ics","BEGIN:VEVENT" in open(dl.value.path(),encoding="utf-8").read(),True)
             old=c.evaluate("localStorage.getItem('job-switch-2')"); act("backup"); eq("backup",c.input_value("#backup-text"),old); c.fill("#backup-text",old[:-9]); act("restore"); eq("bad backup","不完整" in c.inner_text("#backup-error"),True)
+            c.fill("#backup-text",'{"v":3,"ready":true,"services":[{"id":"suno","name":"Suno","price":"330","on":true,"next":"9999-01-01"}],"jobs":[{"id":"x","name":"萬年","start":"0001-01-01","end":"9999-12-31","weekly":true,"uses":["suno"]},{"id":"y","name":"正常","start":"%s","end":"%s","weekly":false,"uses":["suno"]}],"log":[]}'%(d(5),d(9))); act("restore"); eq("far job dropped",c.locator("#jobs button").count(),1); act("undo"); act("backup")
             c.fill("#backup-text",'{"v":3,"ready":true,"services":[],"jobs":[],"log":[]}'); act("restore"); eq("restored",c.locator(".sub").count(),0); act("undo"); eq("undo restore",c.evaluate("localStorage.getItem('job-switch-2')"),old)
             c.evaluate("""localStorage.setItem('job-switch-2',JSON.stringify({ready:true,services:[{id:'chatgpt',name:'ChatGPT',price:'650',on:true,next:'%s',canceled:false},{id:'claude',name:'Claude',price:'650',on:false,next:'',canceled:false}],jobs:[],log:[]}))"""%d(9)); c.goto(U+"#subs"); c.reload(); eq("migrate",vis(".sub").count(),1)
             go("todo"); live=lambda:c.locator("#steps .tick input:not(:disabled)").count(); n=live(); c.locator("#steps .tick input").first.click(); eq("tick stays",(n,live(),c.locator("#steps .ticked").count()),(1,0,1)); snap("ticked"); act("undo"); eq("untick",(live(),c.locator("#steps .ticked").count()),(1,0)); c.locator("#steps .tick input").first.click(); go("subs"); c.wait_for_timeout(100); eq("toast gone",c.locator("#toast").is_visible(),False); go("todo"); eq("cleared",c.locator("#steps .ticked").count(),0)
             c.evaluate("localStorage.setItem('job-switch-2','{x')"); c.goto(U+"#"); c.reload(); eq("corrupt",c.evaluate("document.body.dataset.view"),"start")
+            n=len(errs); c.evaluate("document.body.insertAdjacentHTML('beforeend','<img src=data:, onerror=window.hacked=1>')"); c.wait_for_timeout(200); eq("csp blocks",(c.evaluate("!!window.hacked"),len(errs)>n),(False,True)); del errs[n:]
     except Exception as x: bad.append(str(x)[:300]+' line '+str(x.__traceback__.tb_lineno)); c.screenshot(path=f"{S}/v_fail{who}{w}.png")
     print(w,who,"FAIL" if bad or errs else "OK",bad,errs[:3]); b.close()
 sys.exit(bool(bad or errs))

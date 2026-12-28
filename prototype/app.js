@@ -43,6 +43,8 @@
       const s = JSON.parse(json);
       const text = (o, keys) => keys.every(k => typeof o[k] === "string");
       if (typeof s.ready === "boolean" && s.services.every(x => text(x, ["id", "name", "price", "next"])) && s.jobs.every(x => text(x, ["id", "name", "start", "end"]) && isDate(x.start) && isDate(x.end) && Array.isArray(x.uses)) && s.log.every(x => text(x, ["title", "service"]) && Number.isInteger(x.day))) {
+        // 離今天超過三年的案子不載入，不然日期太長會讓網頁卡死
+        s.jobs = s.jobs.filter(x => [x.start, x.end].every(d => Math.abs(toDay(d) - TODAY) <= 1096));
         // 舊版預設放了三個服務，沒用到的就拿掉
         if (!s.v) Object.assign(s, { v: 3, services: s.services.filter(x => x.on || s.jobs.some(j => j.uses.includes(x.id))) });
         return s;
