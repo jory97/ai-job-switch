@@ -7,7 +7,8 @@ permissions: { contents: read }
 concurrency: { group: "site-${{ github.ref }}", cancel-in-progress: false }
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Playwright 1.60 還不支援 26.04，升級 Playwright 時再一起換
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
