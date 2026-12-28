@@ -1,0 +1,8 @@
+# 訪談紀錄、方向筆記和設計草稿只留在本機，不公開
+docs/
+design/
+# 自動產生的檔案
+_site/
+prototype/案子開關-試用版.html
+tests/shots/
+__pycache__/

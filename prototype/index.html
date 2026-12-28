@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案子開關</title>
+<meta name="claude:search" content="給接案工作者的 AI 訂閱排程工具。填入正在付費的 AI 服務和接下來的案子，就會算出哪天取消、哪天再開，以及少付多少月費。有時間軸、待辦、訂閱、幫我選四頁，藍色漸層背景配插圖卡片。An AI subscription planner for freelancers.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="art-poster" preserveAspectRatio="xMidYMid slice" viewBox="0 0 240 300"><rect width="240" height="300" fill="#f2552c"/><path d="M0 0h30v300H0zM60 0h30v300H60zM120 0h30v300h-30zM180 0h30v300h-30z" fill="#e4451d"/><circle cx="120" cy="184" r="92" fill="#fff4dc"/><circle cx="120" cy="184" r="78" fill="#fffdf6"/><circle cx="120" cy="184" r="58" fill="#5a2a17"/><path d="M120 222c-34-22-38-44-22-54 12-7 20 2 22 9 2-7 10-16 22-9 16 10 12 32-22 54z" fill="#f3d3a4"/><path d="M190 158c34-14 46 30 12 38" fill="none" stroke="#fffdf6" stroke-width="13"/><rect x="20" y="22" width="200" height="52" rx="26" fill="#ffd34f"/><path d="M52 48h136" stroke="#5a2a17" stroke-width="9" stroke-linecap="round"/></symbol>
+<symbol id="art-brand" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 300"><rect width="300" height="300" fill="#c8f169"/><circle cx="66" cy="72" r="42" fill="#0f5b3f"/><path d="M118 30h84v84a84 84 0 0 1-84-84z" fill="#0f5b3f"/><path d="M216 114a42 42 0 0 1 84 0z" fill="#ff8ac4"/><g transform="rotate(-9 150 200)"><rect x="42" y="148" width="180" height="108" rx="10" fill="#0f5b3f"/><circle cx="82" cy="190" r="17" fill="#c8f169"/><path d="M65 224h34v-17a17 17 0 0 0-34 17z" fill="#ff8ac4"/><path d="M114 194h84" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M114 218h76M114 232h50" stroke="#c8f169" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(8 220 220)"><rect x="176" y="196" width="140" height="84" rx="9" fill="#fff"/><circle cx="246" cy="238" r="22" fill="#0f5b3f"/></g></symbol>
+<symbol id="art-film" preserveAspectRatio="xMidYMid slice" viewBox="0 0 440 300"><linearGradient id="art-sky" x2="0" y2="1"><stop stop-color="#3a1c71"/><stop offset=".55" stop-color="#e8567c"/><stop offset="1" stop-color="#ffbe76"/></linearGradient><rect width="440" height="300" fill="url(#art-sky)"/><circle cx="318" cy="112" r="46" fill="#fff0c2"/><path d="M0 214C60 150 96 150 146 196c40-70 84-70 132 4 44-44 100-44 162 12v88H0z" fill="#7b2d68"/><path d="M0 236c70-40 130-26 206-4s150 14 234-22v90H0z" fill="#35133f"/><path d="m70 252 18-58 18 58zM98 256l14-44 14 44zM352 250l20-66 20 66zM384 254l14-42 14 42z" fill="#1c0a26"/><circle cx="220" cy="150" r="36" fill="#ffffffe6"/><path d="m210 132 30 18-30 18z" fill="#35133f"/></symbol>
+<symbol id="art-package" preserveAspectRatio="xMidYMid slice" viewBox="0 0 240 300"><rect width="240" height="300" fill="#ffc7da"/><circle cx="46" cy="54" r="9" fill="#fff"/><circle cx="196" cy="86" r="13" fill="#fff"/><circle cx="202" cy="30" r="6" fill="#e8336d"/><circle cx="30" cy="120" r="6" fill="#e8336d"/><path d="M34 176 120 214v76L34 250z" fill="#d61f59"/><path d="m206 176-86 38v76l86-40z" fill="#b1124a"/><path d="m26 158 94-40 94 40-94 42z" fill="#ff5c8d"/><path d="m26 158 94 42v24l-94-42z" fill="#e8336d"/><path d="m214 158-94 42v24l94-42z" fill="#c9195a"/><path d="m70 139 94 41v24l-18 8v-24L52 147zM170 139l-94 41v24l18 8v-24l94-41z" fill="#ffe9a8"/><path d="M120 152c-44 0-66-36-44-50 18-10 40 18 44 50 4-32 26-60 44-50 22 14 0 50-44 50z" fill="#ffd34f"/><path d="M120 152c-24-6-38-24-32-32s26 8 32 32c6-24 26-40 32-32s-8 26-32 32z" fill="#e8a81c"/></symbol>
+<symbol id="art-social" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 300"><rect width="300" height="300" fill="#ffd34f"/><circle cx="36" cy="262" r="70" fill="#ff8a5c"/><g transform="rotate(-7 150 150)"><rect x="66" y="42" width="168" height="216" rx="18" fill="#fff"/><circle cx="92" cy="68" r="12" fill="#e8336d"/><path d="M114 68h62" stroke="#c9cede" stroke-width="8" stroke-linecap="round"/><rect x="80" y="90" width="140" height="112" rx="10" fill="#63c7e8"/><circle cx="184" cy="120" r="15" fill="#fff3b8"/><path d="m80 184 38-44 30 32 22-20 50 38v2a10 10 0 0 1-10 10H90a10 10 0 0 1-10-10z" fill="#157a78"/><path d="M106 240c-18-11-20-24-11-28 6-3 10 1 11 5 1-4 5-8 11-5 9 4 7 17-11 28z" fill="#e8336d"/><path d="M134 226h70" stroke="#c9cede" stroke-width="8" stroke-linecap="round"/></g><path d="M208 40h54a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16h-14l-14 15V98h-26a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" fill="#e8336d"/><path d="M235 87c-19-11-21-25-11-30 6-3 10 2 11 6 1-4 5-9 11-6 10 5 8 19-11 30z" fill="#fff"/></symbol>
+<symbol id="art-slides" preserveAspectRatio="xMidYMid slice" viewBox="0 0 440 300"><rect width="440" height="300" fill="#b9e4ff"/><path d="M0 238h440v62H0z" fill="#7cc4f0"/><path d="m178 236-26 58M262 236l26 58" stroke="#1b3a6b" stroke-width="10" stroke-linecap="round"/><rect x="70" y="36" width="300" height="196" rx="14" fill="#1b3a6b"/><rect x="82" y="48" width="276" height="172" rx="7" fill="#fff"/><path d="M106 78h104" stroke="#1b3a6b" stroke-width="12" stroke-linecap="round"/><path d="M106 104h72M106 124h88" stroke="#c2cde0" stroke-width="8" stroke-linecap="round"/><path d="M108 194v-34h22v34zM142 194v-48h22v48zM176 194v-28h22v28z" fill="#2f8cff"/><circle cx="286" cy="138" r="52" fill="#ffd34f"/><path d="M286 138V86a52 52 0 0 1 45 78z" fill="#ff7452"/></symbol>
+<symbol id="art-live" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 300"><linearGradient id="art-lv" x2="0" y2="1"><stop stop-color="#0c6b66"/><stop offset="1" stop-color="#3fd0a9"/></linearGradient><rect width="300" height="300" fill="url(#art-lv)"/><path d="M36 128v44M62 104v92M238 104v92M264 128v44" stroke="#c9ffe9" stroke-width="13" stroke-linecap="round"/><path d="M98 132v18a52 52 0 0 0 104 0v-18" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M150 204v40M116 248h68" stroke="#fff" stroke-width="12" stroke-linecap="round"/><rect x="116" y="50" width="68" height="126" rx="34" fill="#ffd34f"/><path d="M116 92h68M116 114h68M116 136h68" stroke="#d99a12" stroke-width="5"/><rect x="196" y="26" width="82" height="36" rx="18" fill="#f0325f"/><circle cx="218" cy="44" r="7" fill="#fff"/><path d="M234 44h26" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol></svg>
+<header>
+  <p class="brand"><svg viewBox="0 0 44 28" aria-hidden="true"><rect width="44" height="28" rx="14"/><circle cx="30" cy="14" r="9"/></svg>案子開關</p>
+  <nav aria-label="主選單">
+    <a href="#timeline"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="12" height="6" rx="3" fill="#1238ff"/><rect x="8" y="13" width="14" height="6" rx="3" fill="#13b5d8"/></svg></span>時間軸</a>
+    <a href="#todo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6" fill="#0fae7c"/><path class="cut" d="m8 12 3 3 5.500-6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="due" hidden></b></span>待辦</a>
+    <button type="button" class="create" data-act="add"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1238ff"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg></span>加案子</button>
+    <a href="#subs"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4H2a4 4 0 0 1 4-4zM2 12h20v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#e8336d"/></svg><b id="missing" hidden>!</b></span>訂閱</a>
+    <a href="#ask"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1.500 6.500 4.500 9.500 11 11-6.500 1.500-9.500 4.500-11 11-1.500-6.500-4.500-9.500-11-11 6.500-1.500 9.500-4.500 11-11z" fill="#ff7a1a"/></svg></span>幫我選</a>
+  </nav>
+  <button type="button" data-act="add">加案子</button>
+</header>
+
+<main>
+  <p id="nosave" class="sample" hidden>這個瀏覽器存不住資料，關掉前請先備份。<button type="button" data-act="backup">備份</button></p>
+<p id="sample" class="sample" hidden>這是範例，不能修改。<button type="button" data-act="own">開始填我的</button></p>
+
+  <section data-view="start">
+    <h1><span class="phrase">有案子才付 AI 月費，</span><span class="phrase">沒案子就關掉</span></h1>
+    <p class="lead">填好訂閱和案子，就知道哪天開、哪天取消。</p>
+    <div class="panel"><h2>你現在付錢訂了哪些？</h2>
+    <p class="soft">點一下就會亮起來。都沒訂也可以直接下一步。</p>
+    <input type="search" id="wall-search" maxlength="20" autocomplete="off" placeholder="搜尋，清單沒有的也可以加" aria-label="搜尋服務">
+    <div id="wall-groups" class="uses" role="radiogroup" aria-label="分類"></div>
+    <div id="wall"></div></div>
+    <div class="bottom"><button type="button" class="primary" data-act="fill" id="picked"></button><button type="button" data-act="ask">不知道要訂哪個</button><button type="button" data-act="sample">看範例</button></div>
+  </section>
+
+  <section data-view="fill">
+    <h1>下次哪天扣款？</h1>
+    <p class="lead">帳單或信用卡通知上會有。月費可以晚點再填。</p>
+    <div class="subs"></div>
+    <div class="bottom"><button type="button" class="primary" data-act="ready">下一步：加案子</button><button type="button" data-act="back">上一步</button><span id="left" class="soft" role="status"></span></div>
+  </section>
+
+  <section data-view="timeline">
+    <div class="head"><div><h1 id="headline" aria-live="polite"></h1><p class="lead">有顏色就是在付錢，空白就是省下來。</p></div><button type="button" data-act="urgent">今天能用哪些？</button></div>
+    <div id="orbs" aria-hidden="true"></div>
+    <div id="chart" class="panel" tabindex="0" role="region" aria-label="時間軸"></div>
+    <h2 class="big" id="today-title"></h2>
+    <div id="soon"></div>
+    <h2 class="big">你的案子</h2>
+    <div id="jobs"></div>
+  </section>
+
+  <section data-view="todo">
+    <div class="head"><h1>待辦</h1><p class="actions"><button type="button" data-act="calendar">加入行事曆</button></p></div>
+    <div class="plan-view"><div id="steps"></div><aside id="calendar" class="panel" aria-label="扣款日曆"></aside></div>
+  </section>
+
+  <section data-view="subs">
+    <h1>訂閱</h1>
+    <p class="lead">有顏色的是正在付費的。</p>
+    <div class="subs"></div>
+    <p class="actions"><button type="button" data-act="pick">加服務</button></p>
+    <p class="fine">金額以月繳、每月同一天扣款計算。這個工具不會替你訂閱或取消，也和各服務的公司無關。標示「官方已寫明」的取消規則確認於 2026/12/28，其他請先自己確認。實際以官方說明和你的帳單為準。重新訂閱時，價格和優惠可能改變。你填的資料只存在這個瀏覽器，不會上傳，做這個工具的人也看不到。各 logo 與商標屬於各公司。</p>
+  </section>
+
+  <section data-view="ask">
+    <h1>你想用 AI 做什麼？</h1>
+    <p class="lead">可以選好幾個。會找出訂最少個就夠用的組合，已經訂的優先。</p>
+    <div class="panel"><div id="needs" class="uses" role="group" aria-label="用途"></div>
+    <h2 id="often-title">多常用？</h2>
+    <div id="often" class="uses" role="radiogroup" aria-labelledby="often-title"></div>
+    <div id="advice" aria-live="polite"></div></div>
+    <p class="actions setup-only"><button type="button" data-act="back">上一步</button></p>
+  </section>
+</main>
+<footer><p>試用版。資料只存在這個瀏覽器，清除瀏覽資料就會不見。</p><p class="actions"><button type="button" class="link" data-act="backup">備份或換裝置</button><button type="button" class="link" data-act="feedback">給意見</button></p></footer>
+
+<dialog id="job-dialog" aria-labelledby="job-title"><form id="job-form" novalidate>
+  <h2 id="job-title"></h2>
+  <label>名稱<input name="name" maxlength="30" placeholder="例如：咖啡店菜單"></label>
+  <fieldset class="segment"><legend>時間</legend>
+    <label><input type="radio" name="weekly" value="" checked><span>一段期間</span></label>
+    <label><input type="radio" name="weekly" value="1"><span>每週固定一天</span></label>
+  </fieldset>
+  <div class="two"><label><span id="start-label">開始</span><input type="date" name="start"></label><label><span id="end-label">結束</span><input type="date" name="end"></label></div>
+  <fieldset><legend>會用到</legend><div id="uses" class="uses"></div><button type="button" class="link" data-act="pick">加其他服務</button></fieldset>
+  <fieldset><legend>封面圖，不選就依名稱自動配</legend><div id="arts" class="uses"></div></fieldset>
+  <p id="job-error" class="error" role="alert"></p>
+  <p class="actions"><button type="submit" class="primary">儲存</button><button type="button" data-act="close">取消</button><button type="button" id="remove-job" class="danger" data-act="remove-job">刪除案子</button></p>
+</form></dialog>
+
+<dialog id="urgent-dialog" aria-labelledby="urgent-title">
+  <h2 id="urgent-title">今天能用哪些？</h2>
+  <div id="urgent"></div>
+  <p class="actions"><button type="button" data-act="close">關閉</button></p>
+</dialog>
+
+<dialog id="pick-dialog" aria-labelledby="pick-title">
+  <h2 id="pick-title">加服務</h2>
+  <label>搜尋，或輸入清單裡沒有的名稱<input id="search" maxlength="20" autocomplete="off" placeholder="例如：Midjourney"></label>
+  <div id="found"></div>
+  <p class="actions"><button type="button" data-act="close">關閉</button></p>
+</dialog>
+
+<dialog id="calendar-dialog" aria-labelledby="calendar-title">
+  <h2 id="calendar-title">加入行事曆</h2>
+  <p class="soft">點一下會打開 Google 日曆，日期和內容已經填好。</p>
+  <div id="events"></div>
+  <p class="actions"><button type="button" class="primary" data-act="copy" data-from="events-text">複製清單</button><button type="button" data-act="ics">下載行事曆檔</button><button type="button" data-act="close">關閉</button></p>
+  <textarea id="events-text" class="sr" tabindex="-1" aria-hidden="true" readonly></textarea>
+</dialog>
+<dialog id="backup-dialog" aria-labelledby="backup-title">
+  <h2 id="backup-title">備份或換裝置</h2>
+  <p class="soft">複製這段文字存起來。換手機或電腦時，貼到這裡再按還原。</p>
+  <label>備份文字<textarea id="backup-text" rows="6" spellcheck="false"></textarea></label>
+  <p id="backup-error" class="error" role="alert"></p>
+  <p class="actions"><button type="button" class="primary" data-act="copy" data-from="backup-text">複製</button><button type="button" data-act="restore">用這段文字還原</button><button type="button" data-act="close">關閉</button></p>
+</dialog>
+<dialog id="feedback-dialog" aria-labelledby="feedback-title">
+  <h2 id="feedback-title">給意見</h2>
+  <p class="soft">寫完按複製，再傳給給你連結的人。這裡不會自動送出。</p>
+  <label>哪裡看不懂，或在哪裡停下來？<textarea id="feedback-1" rows="2"></textarea></label>
+  <label>清單裡少了哪些服務？<textarea id="feedback-2" rows="2"></textarea></label>
+  <label>你會照著取消嗎？為什麼？<textarea id="feedback-3" rows="2"></textarea></label>
+  <p class="actions"><button type="button" class="primary" data-act="copy-feedback">複製</button><button type="button" data-act="close">關閉</button></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="plan.js"></script>
+<script src="services.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
